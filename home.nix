@@ -19,4 +19,41 @@
       window-padding-y = 12;
     };
   };
+
+  programs.zsh = {
+    enable = true;
+    initContent = ''
+      PROMPT='%B%F{#5ee3a8}%n%f%b %F{#7cc4ff}%~%f '
+      echo "$(shuf -n 1 ~/.config/quotes.txt)"
+      echo
+      fastfetch
+    '';
+  };
+
+  home.file.".config/quotes.txt".text = ''
+    Talk is cheap. Show me the code. --- Linus Torvalds
+    Simplicity is prerequisite for reliability. --- Edsger W. Dijkstra
+    Premature optimization is the root of all evil. --- Donald Knuth
+  '';
+
+  programs.fastfetch = {
+    enable = true;
+    settings = {
+      logo = {
+        type = "file";
+        source = "${./logo.txt}";
+        color = { "1" = "#5ee3a8"; };
+      };
+     
+      modules = [
+	"title" "separator"
+	"os" "host" "kernel" "wm" "shell" "cpu" "memory"
+	{
+	  type = "command";
+	  key = "Boot";
+	  text = "bootctl status 2>/dev/null | awk -F': ' '/Secure Boot/{print $2; exit}'";
+	}
+      ];
+    };
+  };
 }

@@ -1,9 +1,11 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 {
   home.stateVersion = "26.11";
 
-  home.packages = [ pkgs.jetbrains-mono ];
+  home.packages = [ pkgs.jetbrains-mono pkgs.quickshell ];
   fonts.fontconfig.enable = true;
+
+  xdg.configFile."quickshell".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-config/quickshell";
 
   programs.ghostty = {
     enable = true;

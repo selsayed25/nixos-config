@@ -5,22 +5,22 @@
   home.packages = [ pkgs.jetbrains-mono pkgs.quickshell pkgs.nerd-fonts.jetbrains-mono ];
   fonts.fontconfig.enable = true;
 
-  xdg.configFile."quickshell".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-config/quickshell";
+#   xdg.configFile."quickshell".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-config/quickshell";
 
-  systemd.user.services.quickshell = {
-    Unit = {
-      Description = "Quickshell";
-      PartOf = [ "graphical-session.target" ];
-      After = [ "graphical-session.target" ];
-    };
-
-    Service = {
-      ExecStart = "${pkgs.quickshell}/bin/quickshell";
-      Restart = "on-failure";
-    };
-
-    Install.WantedBy = [ "graphical-session.target" ];
-  };
+#   systemd.user.services.quickshell = {
+#     Unit = {
+#       Description = "Quickshell";
+#       PartOf = [ "graphical-session.target" ];
+#       After = [ "graphical-session.target" ];
+#     };
+#
+#     Service = {
+#       ExecStart = "${pkgs.quickshell}/bin/quickshell";
+#       Restart = "on-failure";
+#     };
+#
+#     Install.WantedBy = [ "graphical-session.target" ];
+#   };
 
   programs.ghostty = {
     enable = true;

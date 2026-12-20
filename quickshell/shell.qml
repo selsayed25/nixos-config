@@ -23,6 +23,42 @@ PanelWindow {
 		border.color: "#232b33"
 
 		Row {
+			anchors.centerIn: parent
+			spacing: 4
+
+			Repeater {
+				model: [
+					{ name: "Launcher", icon: "\uf313", cmd: ["krunner"],  accent: true  },
+					{ name: "Terminal", icon: "\uf120", cmd: ["ghostty"],  accent: false },
+					{ name: "Browser",  icon: "\uf269", cmd: ["firefox"],  accent: false },
+					{ name: "Files",    icon: "\uf07b", cmd: ["dolphin"],  accent: false }
+				]
+
+				delegate: Rectangle {
+					required property var modelData
+					width: 44; height: 44; radius: 10
+					color: mouse.containsMouse ? "#1d252d" : "transparent"
+
+					Text {
+						anchors.centerIn: parent
+						text: modelData.icon
+						color: modelData.accent ? "#5ee3a8" : "#e6ebef"
+						font.family: "JetBrainsMono Nerd Font"
+						font.pixelSize: 18
+					}
+
+					MouseArea {
+						id: mouse
+						anchors.fill: parent
+						hoverEnabled: true
+						cursorShape: Qt.PointingHandCursor
+						onClicked: Quickshell.execDetached(modelData.cmd)
+					}
+				}
+			}
+		}
+
+		Row {
 			anchors.right: parent.right
 			anchors.rightMargin: 18
 			anchors.verticalCenter: parent.verticalCenter

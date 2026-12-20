@@ -1,6 +1,7 @@
 import Quickshell
 import Quickshell.Services.UPower
 import Quickshell.Services.Pipewire
+import Quickshell.Io
 import QtQuick
 
 PanelWindow {
@@ -8,6 +9,24 @@ PanelWindow {
 	margins { left: 16; right: 16; bottom: 12 }
 	implicitHeight: 56
 	color: "transparent"
+	id: bar
+	property int currentDesktop: 1
+
+	Process {
+		id: deskQuery
+		command: ["busctl", "--user", "call", "org.kde.KWin", "/KWin", "org.kde.KWin", "currentDesktop"]
+		stdout: StdioCollector {
+			onStreamFinished: {
+				const n = parseInt(this.text.split(" ")[1]);
+				if (!isNaN(n)) bar.currentDesktop = n;
+			}
+		}
+	}
+
+	Timer {
+		interval: 500; running: true; repeat: true
+		onTriggered: deskQuery.running = true
+	}
 
 	SystemClock {
 		id: clock
@@ -21,6 +40,49 @@ PanelWindow {
 		radius: 10
 		color: "#d114191e"
 		border.color: "#232b33"
+
+		Row {
+			anchors.left: parent.left
+			anchors.leftMargin: 8
+			anchors.verticalCenter: parent.verticalCenter
+			spacing: 4
+
+			Repeater {
+				model: ["code", "debate", "school", "sec"]
+
+				delegate: Rectangle {
+					required property string modelData
+					required property int index
+					property bool active: bar.currentDesktop === index + 1
+
+					height: 44
+					width: label.implicitWidth + 24
+					radius: 10
+					color: active ? "#1d252d" : (ws.containsMouse ? "#161c22" : "transparent")
+
+					Text {
+						id: label
+						anchors.centerIn: parent
+						text: (index + 1) + " " + modelData
+						color: active ? "#5ee3a8" : "#8b98a5"
+						font.family: "JetBrains Mono"
+						font.pixelSize: 12
+						font.bold: active
+					}
+
+					MouseArea {
+						id: ws
+						anchors.fill: parent
+						hoverEnabled: true
+						cursorShape: Qt.PointingHandCursor
+						onClicked: Quickshell.execDetached(["busctl", "--user", "call",
+														   "org.kde.kglobalaccel", "/component/kwin",
+										 "org.kde.kglobalaccel.Component", "invokeShortcut",
+										 "s", "Switch to Desktop " + (index + 1)])
+					}
+				}
+			}
+		}
 
 		Row {
 			anchors.centerIn: parent

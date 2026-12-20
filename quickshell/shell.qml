@@ -127,9 +127,11 @@ PanelWindow {
 			spacing: 16
 
 			Text {
+				property int pct: Math.round(UPower.displayDevice.percentage * 100)
+				property bool charging: UPower.displayDevice.state === UPowerDeviceState.Charging
+
 				anchors.verticalCenter: parent.verticalCenter
-				text: (UPower.displayDevice.state === UPowerDeviceState.Charging ? "\uf0e7 " : "\uf240 ")
-				+ Math.round(UPower.displayDevice.percentage) + "%"
+				text: (charging ? "\uf0e7 " : "\uf240 ") + pct + "%"
 				color: "#c9d2da"
 				font.family: "JetBrainsMono Nerd Font"
 				font.pixelSize: 13

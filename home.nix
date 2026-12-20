@@ -7,6 +7,21 @@
 
   xdg.configFile."quickshell".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-config/quickshell";
 
+  systemd.user.services.quickshell = {
+    Unit = {
+      Description = "Quickshell";
+      PartOf = [ "graphical-session.target" ];
+      After = [ "graphical-session.target" ];
+    };
+
+    Service = {
+      ExecStart = "${pkgs.quickshell}/bin/quickshell";
+      Restart = "on-failure";
+    };
+
+    Install.WantedBy = [ "graphical-session.target" ];
+  };
+
   programs.ghostty = {
     enable = true;
     settings = {
@@ -48,13 +63,13 @@
       };
      
       modules = [
-	"title" "separator"
-	"os" "host" "kernel" "wm" "shell" "cpu" "memory"
-	{
-	  type = "command";
-	  key = "Boot";
-	  text = "bootctl status 2>/dev/null | awk -F': ' '/Secure Boot/{print $2; exit}'";
-	}
+        "title" "separator"
+        "os" "host" "kernel" "wm" "shell" "cpu" "memory"
+        {
+          type = "command";
+          key = "Boot";
+          text = "bootctl status 2>/dev/null | awk -F': ' '/Secure Boot/{print $2; exit}'";
+        }
       ];
     };
   };

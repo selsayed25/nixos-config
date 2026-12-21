@@ -114,6 +114,7 @@
     google-chrome
     keepassxc
     (pkgs.callPackage ./cardmirror.nix { })
+    (pkgs.callPackage ./ebb.nix { })
   ];
 
   # Some programs need SUID wrappers, can be configured further or are

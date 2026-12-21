@@ -111,6 +111,8 @@
     git
     sbctl
     nil
+    google-chrome
+    keepassxc
   ];
 
   # Some programs need SUID wrappers, can be configured further or are

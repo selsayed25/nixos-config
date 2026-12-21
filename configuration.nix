@@ -113,9 +113,23 @@
     nil
     google-chrome
     keepassxc
+    dropbox
     (pkgs.callPackage ./cardmirror.nix { })
     (pkgs.callPackage ./ebb.nix { })
   ];
+
+  # Dropbox
+  systemd.user.services.dropbox = {
+    description = "Dropbox";
+    wantedBy = [ "graphical-session.target" ];
+    after = [ "graphical-session.target" ];
+    partOf = [ "graphical-session.target" ];
+    serviceConfig = {
+      ExecStart = "${pkgs.dropbox}/bin/dropbox";
+      Restart = "on-failure";
+      RestartSec = 5;
+    };
+  };
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.

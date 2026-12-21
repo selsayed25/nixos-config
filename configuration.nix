@@ -113,6 +113,7 @@
     nil
     google-chrome
     keepassxc
+    (pkgs.callPackage ./cardmirror.nix { })
   ];
 
   # Some programs need SUID wrappers, can be configured further or are

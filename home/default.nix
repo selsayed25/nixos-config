@@ -2,6 +2,8 @@
 {
   home.stateVersion = "26.11";
 
+  imports = [ ./dev.nix ];
+
   home.packages = [ pkgs.jetbrains-mono pkgs.quickshell pkgs.nerd-fonts.jetbrains-mono pkgs.bun pkgs.zed-editor ];
   fonts.fontconfig.enable = true;
 
@@ -61,7 +63,7 @@
         source = "${./logo.txt}";
         color = { "1" = "#5ee3a8"; };
       };
-     
+
       modules = [
         "title" "separator"
         "os" "host" "kernel" "wm" "shell" "cpu" "memory"

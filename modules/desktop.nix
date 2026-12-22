@@ -33,6 +33,9 @@
   # Enable touchpad support (enabled default in most desktopManager).
   # services.libinput.enable = true;
 
+  # Bluetooth
+  hardware.bluetooth.enable = true;
+
   users.users.selsayed.packages = with pkgs; [
     kdePackages.kate
   #  thunderbird

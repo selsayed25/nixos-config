@@ -15,6 +15,7 @@
       ../../modules/apps.nix
       ../../modules/dropbox.nix
       ../../modules/yubikey.nix
+      ../../modules/fingerprint.nix
     ];
 
   # Define a user account. Don't forget to set a password with ‘passwd’.

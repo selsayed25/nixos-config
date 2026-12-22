@@ -11,5 +11,6 @@
     google-chrome
     keepassxc
     slack
+    discord
   ];
 }

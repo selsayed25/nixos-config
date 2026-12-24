@@ -12,5 +12,6 @@
     keepassxc
     slack
     discord
+    zotero
   ];
 }

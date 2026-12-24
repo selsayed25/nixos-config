@@ -23,7 +23,7 @@
 #
 #     Install.WantedBy = [ "graphical-session.target" ];
 #   };
-
+  
   programs.ghostty = {
     enable = true;
     settings = {
